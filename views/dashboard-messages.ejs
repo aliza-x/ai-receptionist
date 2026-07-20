@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= business.name %> · Messages</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <%- include('partials/sidebar', { active: 'messages' }) %>
+
+    <div class="main">
+      <div class="topbar">
+        <h1>Messages</h1>
+      </div>
+
+      <div class="content">
+        <div class="panel">
+          <table>
+            <thead><tr><th>When</th><th>Direction</th><th>Phone</th><th>Type</th><th>Message</th></tr></thead>
+            <tbody>
+              <% messages.forEach((m) => { %>
+                <tr>
+                  <td><%= m.display_time %></td>
+                  <td><%= m.direction %></td>
+                  <td><%= m.phone_number %></td>
+                  <td><%= m.type %></td>
+                  <td><%= m.body %></td>
+                </tr>
+              <% }) %>
+              <% if (!messages.length) { %><tr class="empty-row"><td colspan="5">No messages yet.</td></tr><% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

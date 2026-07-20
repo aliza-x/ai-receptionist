@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= business.name %> · Settings</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <%- include('partials/sidebar', { active: 'settings' }) %>
+
+    <div class="main">
+      <div class="topbar">
+        <h1>Settings</h1>
+      </div>
+
+      <div class="content" style="max-width: 640px;">
+        <div class="panel panel-pad">
+          <form method="POST" action="/dashboard/settings">
+            <label for="forward_to_number">Forward calls to</label>
+            <input id="forward_to_number" name="forward_to_number" value="<%= business.forward_to_number || '' %>" />
+
+            <label for="avg_ticket_value">Average ticket value ($)</label>
+            <input id="avg_ticket_value" name="avg_ticket_value" type="number" value="<%= business.avg_ticket_value %>" />
+
+            <label for="open_hour">Open hour (24h)</label>
+            <input id="open_hour" name="open_hour" type="number" min="0" max="23" value="<%= business.open_hour %>" />
+
+            <label for="close_hour">Close hour (24h)</label>
+            <input id="close_hour" name="close_hour" type="number" min="0" max="23" value="<%= business.close_hour %>" />
+
+            <label>Open days</label>
+            <% const selectedDays = (business.open_days || 'Mon,Tue,Wed,Thu,Fri').split(',') %>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+              <% ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach((day) => { %>
+                <label style="display: flex; align-items: center; gap: 5px; margin-bottom: 0; font-size: 14px; color: var(--text);">
+                  <input type="checkbox" name="open_days" value="<%= day %>" style="width: auto; margin-bottom: 0;" <%= selectedDays.includes(day) ? 'checked' : '' %> />
+                  <%= day %>
+                </label>
+              <% }) %>
+            </div>
+
+            <label for="slot_minutes">Appointment length (minutes)</label>
+            <select id="slot_minutes" name="slot_minutes">
+              <% [15, 30, 45, 60, 90].forEach((mins) => { %>
+                <option value="<%= mins %>" <%= Number(business.slot_minutes) === mins ? 'selected' : '' %>><%= mins %> minutes</option>
+              <% }) %>
+            </select>
+
+            <label for="faq">FAQ / notes for the AI</label>
+            <textarea id="faq" name="faq" rows="4"><%= business.faq || '' %></textarea>
+
+            <button type="submit">Save settings</button>
+          </form>
+        </div>
+
+        <div class="section">
+          <div class="section-head"><h2>Webhook URLs</h2></div>
+          <div class="panel panel-pad" style="display: flex; flex-direction: column; gap: 10px;">
+            <div>
+              <label style="margin-bottom: 3px;">Twilio Voice webhook</label>
+              <code><%= process.env.BASE_URL %>/webhooks/voice/<%= business.id %></code>
+            </div>
+            <div>
+              <label style="margin-bottom: 3px;">Twilio SMS webhook</label>
+              <code><%= process.env.BASE_URL %>/webhooks/sms/<%= business.id %></code>
+            </div>
+            <div>
+              <label style="margin-bottom: 3px;">Public booking page</label>
+              <code><%= process.env.BASE_URL %>/book/<%= business.id %></code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

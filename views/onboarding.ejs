@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Set up your AI receptionist</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container" style="max-width: 560px;">
+    <h1>You're subscribed! Let's set up your receptionist.</h1>
+    <div class="card">
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="callout warn"><p><%= error %></p></div>
+      <% } %>
+      <form method="POST" action="/onboarding/<%= business.id %>">
+        <label for="name">Business name</label>
+        <input id="name" name="name" required value="<%= business.name === 'New Business' ? '' : business.name %>" />
+
+        <label for="password">Set a password (min 8 characters)</label>
+        <input id="password" name="password" type="password" required minlength="8" />
+
+        <label for="twilio_number">Twilio number assigned to this business</label>
+        <input id="twilio_number" name="twilio_number" placeholder="+15551234567" value="<%= business.twilio_number || '' %>" />
+
+        <label for="forward_to_number">Your real phone number (calls forward here first)</label>
+        <input id="forward_to_number" name="forward_to_number" required placeholder="+15559876543" value="<%= business.forward_to_number || '' %>" />
+
+        <label for="timezone">Timezone</label>
+        <select id="timezone" name="timezone">
+          <option value="America/New_York">Eastern</option>
+          <option value="America/Chicago">Central</option>
+          <option value="America/Denver">Mountain</option>
+          <option value="America/Los_Angeles">Pacific</option>
+        </select>
+
+        <label for="open_hour">Open hour (24h)</label>
+        <input id="open_hour" name="open_hour" type="number" min="0" max="23" value="<%= business.open_hour %>" />
+
+        <label for="close_hour">Close hour (24h)</label>
+        <input id="close_hour" name="close_hour" type="number" min="0" max="23" value="<%= business.close_hour %>" />
+
+        <label>Open days</label>
+        <% const selectedDays = (business.open_days || 'Mon,Tue,Wed,Thu,Fri').split(',') %>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+          <% ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach((day) => { %>
+            <label style="display: flex; align-items: center; gap: 5px; margin-bottom: 0; font-size: 14px; color: var(--text);">
+              <input type="checkbox" name="open_days" value="<%= day %>" style="width: auto; margin-bottom: 0;" <%= selectedDays.includes(day) ? 'checked' : '' %> />
+              <%= day %>
+            </label>
+          <% }) %>
+        </div>
+
+        <label for="slot_minutes">Appointment length (minutes)</label>
+        <select id="slot_minutes" name="slot_minutes">
+          <% [15, 30, 45, 60, 90].forEach((mins) => { %>
+            <option value="<%= mins %>" <%= Number(business.slot_minutes) === mins ? 'selected' : '' %>><%= mins %> minutes</option>
+          <% }) %>
+        </select>
+
+        <label for="avg_ticket_value">Average ticket value ($) — used for ROI estimates</label>
+        <input id="avg_ticket_value" name="avg_ticket_value" type="number" value="<%= business.avg_ticket_value %>" />
+
+        <label for="faq">Quick FAQ / notes for the AI (hours, pricing, address, policies)</label>
+        <textarea id="faq" name="faq" rows="4"><%= business.faq || '' %></textarea>
+
+        <button type="submit">Save and go to dashboard</button>
+      </form>
+    </div>
+    <p style="color: var(--muted); font-size: 13px;">
+      You'll connect your Google Calendar from the dashboard after this step.
+    </p>
+  </div>
+</body>
+</html>

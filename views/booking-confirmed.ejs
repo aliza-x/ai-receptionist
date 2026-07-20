@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Booking confirmed - <%= business.name %></title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="patient-page">
+  <div class="container" style="max-width: 560px; text-align: center;">
+    <h1>You're all set!</h1>
+    <div class="card">
+      <p>Your visit with <strong><%= business.name %></strong> is confirmed for:</p>
+      <p style="font-size: 22px; font-weight: 700;"><%= start %></p>
+      <p style="color: var(--muted); font-size: 14px;">We've also sent this to your phone by text.</p>
+    </div>
+
+    <div class="reassurance">
+      <% if (business.address) { %>
+        <p><strong>Where to go:</strong> <%= business.address %></p>
+      <% } %>
+      <% if (business.faq) { %>
+        <p><strong>Good to know:</strong> <%= business.faq %></p>
+      <% } else { %>
+        <p>Please arrive a few minutes early to fill out any paperwork. See you soon!</p>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

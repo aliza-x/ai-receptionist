@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pricing - AI Receptionist</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="eyebrow">Pricing</div>
+    <h1>Never miss another customer call.</h1>
+    <p class="lede">
+      Missed calls get an instant text-back with a booking link. Customers book straight into your calendar.
+      Automated reminders cut no-shows. See exactly how much revenue you're recovering.
+    </p>
+    <a class="btn secondary small" href="/login">Log in</a>
+
+    <div class="plans">
+      <% Object.entries(plans).forEach(([key, plan], i) => { %>
+        <div class="plan-card <%= i === 1 ? 'featured' : '' %>">
+          <h3><%= plan.name %></h3>
+          <div class="plan-price">$<%= plan.price %><span>/month</span></div>
+          <ul>
+            <% plan.features.forEach((f) => { %><li><%= f %></li><% }) %>
+          </ul>
+          <form method="POST" action="/checkout">
+            <input type="hidden" name="plan" value="<%= key %>" />
+            <label for="email-<%= key %>">Your email</label>
+            <input type="email" id="email-<%= key %>" name="email" required placeholder="you@business.com" />
+            <button type="submit" style="width: 100%;">Subscribe to <%= plan.name %></button>
+          </form>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</body>
+</html>

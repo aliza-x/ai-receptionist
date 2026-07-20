@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= business.name %> · Overview</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <%- include('partials/sidebar', { active: 'overview' }) %>
+
+    <div class="main">
+      <div class="topbar">
+        <h1>Overview</h1>
+        <div class="topbar-actions">
+          <a class="btn secondary small" href="/book/<%= business.id %>" target="_blank" rel="noopener">View booking page</a>
+        </div>
+      </div>
+
+      <div class="content">
+        <% if (calendarConnected) { %>
+          <div class="callout success"><p>Google Calendar connected successfully.</p></div>
+        <% } %>
+        <% if (!business.google_refresh_token) { %>
+          <div class="callout warn">
+            <div>
+              <p>Connect your calendar to enable live availability and booking sync.</p>
+              <div class="sub">Without this, the booking page shows business-hours slots only, with no conflict checking.</div>
+            </div>
+            <a class="btn small" href="/auth/google">Connect Google Calendar</a>
+          </div>
+        <% } %>
+
+        <div class="grid">
+          <div class="stat">
+            <div class="stat-top"><span class="label">Total calls</span></div>
+            <div class="value"><%= stats.totalCalls %></div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span class="label">Missed calls</span></div>
+            <div class="value"><%= stats.missedCalls %></div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span class="label">Recovered via text-back</span></div>
+            <div class="value"><%= stats.recoveredCalls %></div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span class="label">Total bookings</span></div>
+            <div class="value"><%= stats.totalAppointments %></div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span class="label">No-show rate</span></div>
+            <div class="value"><%= stats.noShowRate %>%</div>
+          </div>
+          <div class="stat highlight">
+            <div class="stat-top"><span class="label">Est. revenue recovered</span></div>
+            <div class="value">$<%= stats.estimatedRevenueRecovered.toLocaleString() %></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <h2>Upcoming appointments</h2>
+            <a class="hint" href="/dashboard/appointments">View all →</a>
+          </div>
+          <div class="panel">
+            <table>
+              <thead><tr><th>When</th><th>Customer</th><th>Phone</th><th>Status</th></tr></thead>
+              <tbody>
+                <% upcomingAppointments.slice(0, 5).forEach((a) => { %>
+                  <tr>
+                    <td><%= a.display_time %></td>
+                    <td><%= a.customer_name %></td>
+                    <td><%= a.customer_phone %></td>
+                    <td><span class="badge <%= a.status %>"><%= a.status %></span></td>
+                  </tr>
+                <% }) %>
+                <% if (!upcomingAppointments.length) { %><tr class="empty-row"><td colspan="4">No upcoming appointments yet.</td></tr><% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <h2>Recent messages</h2>
+            <a class="hint" href="/dashboard/messages">View all →</a>
+          </div>
+          <div class="panel">
+            <table>
+              <thead><tr><th>When</th><th>Direction</th><th>Phone</th><th>Message</th></tr></thead>
+              <tbody>
+                <% recentMessages.slice(0, 5).forEach((m) => { %>
+                  <tr>
+                    <td><%= m.display_time %></td>
+                    <td><%= m.direction %></td>
+                    <td><%= m.phone_number %></td>
+                    <td><%= m.body %></td>
+                  </tr>
+                <% }) %>
+                <% if (!recentMessages.length) { %><tr class="empty-row"><td colspan="4">No messages yet.</td></tr><% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

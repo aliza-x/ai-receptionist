@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book with <%= business.name %></title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="patient-page">
+  <div class="container" style="max-width: 680px;">
+    <div class="eyebrow">Book your visit</div>
+    <h1>Book your visit with <%= business.name %></h1>
+    <p class="lede">Pick a time that works for you - it only takes a minute, and we'll text you a confirmation right away.</p>
+
+    <form method="POST" action="/book/<%= business.id %>">
+      <label for="reason">Reason for visit (optional)</label>
+      <select id="reason" name="reason">
+        <option value="">Prefer not to say</option>
+        <option value="Checkup or cleaning">Checkup or cleaning</option>
+        <option value="Toothache or pain">Toothache or pain</option>
+        <option value="New patient">New patient</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label>Pick a time</label>
+      <div class="slot-grid">
+        <% slots.forEach((s, i) => { %>
+          <div class="slot-option">
+            <input type="radio" id="slot-<%= i %>" name="slotStart" value="<%= s.start %>" <%= i === 0 ? 'checked' : '' %> required />
+            <label for="slot-<%= i %>"><%= s.label %></label>
+          </div>
+        <% }) %>
+        <% if (!slots.length) { %><p style="color: var(--muted);">No availability found in the next 7 days. Please call us directly.</p><% } %>
+      </div>
+
+      <label for="customerName">Your name</label>
+      <input id="customerName" name="customerName" required />
+
+      <label for="customerPhone">Your phone number</label>
+      <input id="customerPhone" name="customerPhone" required placeholder="(555) 123-4567" inputmode="tel" autocomplete="tel" />
+      <p style="margin-top: -10px; color: var(--muted); font-size: 13.5px;">We'll text this number to confirm your visit.</p>
+
+      <button type="submit" <%= !slots.length ? 'disabled' : '' %>>Confirm my visit</button>
+    </form>
+  </div>
+</body>
+</html>
