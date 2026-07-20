@@ -34,27 +34,27 @@
 
         <div class="grid">
           <div class="stat">
-            <div class="stat-top"><span class="label">Total calls</span></div>
+            <div class="stat-top"><span class="label">Total calls</span><span class="stat-ico">📞</span></div>
             <div class="value"><%= stats.totalCalls %></div>
           </div>
           <div class="stat">
-            <div class="stat-top"><span class="label">Missed calls</span></div>
+            <div class="stat-top"><span class="label">Missed calls</span><span class="stat-ico">📵</span></div>
             <div class="value"><%= stats.missedCalls %></div>
           </div>
           <div class="stat">
-            <div class="stat-top"><span class="label">Recovered via text-back</span></div>
+            <div class="stat-top"><span class="label">Recovered via text-back</span><span class="stat-ico">💬</span></div>
             <div class="value"><%= stats.recoveredCalls %></div>
           </div>
           <div class="stat">
-            <div class="stat-top"><span class="label">Total bookings</span></div>
+            <div class="stat-top"><span class="label">Total bookings</span><span class="stat-ico">📅</span></div>
             <div class="value"><%= stats.totalAppointments %></div>
           </div>
           <div class="stat">
-            <div class="stat-top"><span class="label">No-show rate</span></div>
+            <div class="stat-top"><span class="label">No-show rate</span><span class="stat-ico">⏰</span></div>
             <div class="value"><%= stats.noShowRate %>%</div>
           </div>
           <div class="stat highlight">
-            <div class="stat-top"><span class="label">Est. revenue recovered</span></div>
+            <div class="stat-top"><span class="label">Est. revenue recovered</span><span class="stat-ico">💰</span></div>
             <div class="value">$<%= stats.estimatedRevenueRecovered.toLocaleString() %></div>
           </div>
         </div>

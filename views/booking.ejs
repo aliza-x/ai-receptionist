@@ -7,7 +7,9 @@
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body class="patient-page">
-  <div class="container" style="max-width: 680px;">
+  <div class="container" style="max-width: 680px; position: relative;">
+    <div class="hero-mesh"></div>
+    <div class="practice-badge"><%= business.name.charAt(0) %></div>
     <div class="eyebrow">Book your visit</div>
     <h1>Book your visit with <%= business.name %></h1>
     <p class="lede">Pick a time that works for you - it only takes a minute, and we'll text you a confirmation right away.</p>

@@ -14,26 +14,55 @@
     </div>
   </nav>
 
-  <div class="container" style="max-width: 560px; padding-top: 24px;">
-    <div class="eyebrow">You're subscribed</div>
+  <div class="container" style="max-width: 620px; padding-top: 24px; position: relative;">
+    <div class="hero-mesh"></div>
+    <div class="eyebrow"><span class="ico" style="color: var(--accent-2); margin-right: 4px;">✓</span>You're subscribed</div>
     <h1>Let's set up your receptionist.</h1>
-    <div class="card">
-      <% if (typeof error !== 'undefined' && error) { %>
-        <div class="callout warn"><p><%= error %></p></div>
-      <% } %>
-      <form method="POST" action="/onboarding/<%= business.id %>">
+    <p class="lede" style="margin-bottom: 28px;">Four quick sections, then you're straight into your dashboard.</p>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="callout warn"><p><%= error %></p></div>
+    <% } %>
+
+    <form method="POST" action="/onboarding/<%= business.id %>">
+      <div class="form-section">
+        <div class="form-section-head">
+          <div class="form-section-icon">🔐</div>
+          <div>
+            <h3>Account</h3>
+            <p>Your business name and how you'll log back in.</p>
+          </div>
+        </div>
         <label for="name">Business name</label>
         <input id="name" name="name" required value="<%= business.name === 'New Business' ? '' : business.name %>" />
 
         <label for="password">Set a password (min 8 characters)</label>
         <input id="password" name="password" type="password" required minlength="8" />
+      </div>
 
+      <div class="form-section">
+        <div class="form-section-head">
+          <div class="form-section-icon">📞</div>
+          <div>
+            <h3>Phone setup</h3>
+            <p>Where calls come from, and where they forward to first.</p>
+          </div>
+        </div>
         <label for="twilio_number">Twilio number assigned to this business</label>
         <input id="twilio_number" name="twilio_number" placeholder="+15551234567" value="<%= business.twilio_number || '' %>" />
 
         <label for="forward_to_number">Your real phone number (calls forward here first)</label>
         <input id="forward_to_number" name="forward_to_number" required placeholder="+15559876543" value="<%= business.forward_to_number || '' %>" />
+      </div>
 
+      <div class="form-section">
+        <div class="form-section-head">
+          <div class="form-section-icon">📅</div>
+          <div>
+            <h3>Hours &amp; availability</h3>
+            <p>Used to build your public booking page's time slots.</p>
+          </div>
+        </div>
         <label for="timezone">Timezone</label>
         <select id="timezone" name="timezone">
           <option value="America/New_York">Eastern</option>
@@ -42,18 +71,23 @@
           <option value="America/Los_Angeles">Pacific</option>
         </select>
 
-        <label for="open_hour">Open hour (24h)</label>
-        <input id="open_hour" name="open_hour" type="number" min="0" max="23" value="<%= business.open_hour %>" />
-
-        <label for="close_hour">Close hour (24h)</label>
-        <input id="close_hour" name="close_hour" type="number" min="0" max="23" value="<%= business.close_hour %>" />
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div>
+            <label for="open_hour">Open hour (24h)</label>
+            <input id="open_hour" name="open_hour" type="number" min="0" max="23" value="<%= business.open_hour %>" />
+          </div>
+          <div>
+            <label for="close_hour">Close hour (24h)</label>
+            <input id="close_hour" name="close_hour" type="number" min="0" max="23" value="<%= business.close_hour %>" />
+          </div>
+        </div>
 
         <label>Open days</label>
         <% const selectedDays = (business.open_days || 'Mon,Tue,Wed,Thu,Fri').split(',') %>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+        <div class="day-picker">
           <% ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach((day) => { %>
-            <label style="display: flex; align-items: center; gap: 5px; margin-bottom: 0; font-size: 14px; color: var(--text);">
-              <input type="checkbox" name="open_days" value="<%= day %>" style="width: auto; margin-bottom: 0;" <%= selectedDays.includes(day) ? 'checked' : '' %> />
+            <label class="day-chip">
+              <input type="checkbox" name="open_days" value="<%= day %>" <%= selectedDays.includes(day) ? 'checked' : '' %> />
               <%= day %>
             </label>
           <% }) %>
@@ -65,17 +99,27 @@
             <option value="<%= mins %>" <%= Number(business.slot_minutes) === mins ? 'selected' : '' %>><%= mins %> minutes</option>
           <% }) %>
         </select>
+      </div>
 
+      <div class="form-section">
+        <div class="form-section-head">
+          <div class="form-section-icon">💬</div>
+          <div>
+            <h3>AI &amp; ROI tracking</h3>
+            <p>What your AI receptionist knows, and how we estimate revenue recovered.</p>
+          </div>
+        </div>
         <label for="avg_ticket_value">Average ticket value ($) — used for ROI estimates</label>
         <input id="avg_ticket_value" name="avg_ticket_value" type="number" value="<%= business.avg_ticket_value %>" />
 
         <label for="faq">Quick FAQ / notes for the AI (hours, pricing, address, policies)</label>
-        <textarea id="faq" name="faq" rows="4"><%= business.faq || '' %></textarea>
+        <textarea id="faq" name="faq" rows="4" style="margin-bottom: 0;"><%= business.faq || '' %></textarea>
+      </div>
 
-        <button type="submit" class="gradient">Save and go to dashboard</button>
-      </form>
-    </div>
-    <p style="color: var(--muted); font-size: 13px;">
+      <button type="submit" class="gradient" style="width: 100%; margin-top: 8px;">Save and go to dashboard</button>
+    </form>
+
+    <p style="color: var(--muted); font-size: 13px; text-align: center; margin-top: 16px;">
       You'll connect your Google Calendar from the dashboard after this step.
     </p>
   </div>

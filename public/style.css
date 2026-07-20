@@ -92,6 +92,21 @@ code { background: var(--card); border: 1px solid var(--border); padding: 2px 6p
   margin-bottom: 20px;
 }
 
+/* ---------- Centered auth layout (login) ---------- */
+
+.auth-shell { min-height: calc(100vh - 70px); display: flex; align-items: center; justify-content: center; padding: 24px; position: relative; }
+.auth-card {
+  width: 100%; max-width: 400px; position: relative;
+  background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+  padding: 36px 32px; box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+}
+.auth-mark {
+  width: 44px; height: 44px; border-radius: 12px; margin: 0 auto 18px;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 16px; color: white; font-family: var(--font-heading);
+}
+
 /* ---------- Hero mesh background ---------- */
 
 .hero-mesh {
@@ -188,6 +203,10 @@ code { background: var(--card); border: 1px solid var(--border); padding: 2px 6p
 .section-block-head { margin-bottom: 24px; }
 .section-block-head h2 { font-size: 26px; max-width: 480px; }
 
+.faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 28px; }
+.faq-item h3 { font-size: 14.5px; margin-bottom: 6px; }
+.faq-item p { font-size: 13.5px; margin-bottom: 0; }
+
 /* ---------- CTA band ---------- */
 
 .cta-band {
@@ -202,6 +221,10 @@ code { background: var(--card); border: 1px solid var(--border); padding: 2px 6p
 .site-footer { max-width: 1080px; margin: 0 auto; padding: 28px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--border-soft); }
 .site-footer .copyright { font-size: 12px; color: #475569; }
 
+.trust-strip { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+.trust-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-dim); }
+.trust-item .ico { color: var(--accent-2); font-weight: 700; }
+
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
 .plan-card {
   background: var(--card);
@@ -209,6 +232,12 @@ code { background: var(--card); border: 1px solid var(--border); padding: 2px 6p
   border-radius: 16px;
   padding: 32px;
   position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.plan-card:hover { transform: translateY(-3px); border-color: rgba(124,58,237,0.35); }
+.plan-icon {
+  width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 19px; background: var(--accent-soft); margin-bottom: 16px;
 }
 .plan-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
 .plan-card.featured::before {
@@ -248,6 +277,25 @@ input, select, textarea {
 }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
 input::placeholder { color: #4b5062; }
+
+/* ---------- Sectioned forms (onboarding) ---------- */
+
+.form-section {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 24px; margin-bottom: 18px;
+}
+.form-section-head { display: flex; gap: 14px; margin-bottom: 20px; }
+.form-section-icon {
+  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+  background: var(--accent-soft); display: flex; align-items: center; justify-content: center; font-size: 17px;
+}
+.form-section-head h3 { font-size: 15px; margin-bottom: 2px; }
+.form-section-head p { font-size: 12.5px; margin-bottom: 0; }
+
+.day-picker { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.day-chip { display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #0a0c11; color: var(--text-dim); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .12s ease; }
+.day-chip input { display: none; }
+.day-chip:has(input:checked) { background: var(--accent); border-color: var(--accent); color: white; }
 
 button, .btn {
   display: inline-flex;
@@ -350,9 +398,12 @@ button.gradient, .btn.gradient { background: linear-gradient(135deg, var(--accen
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px 20px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
 }
+.stat:hover { border-color: rgba(124,58,237,0.3); transform: translateY(-1px); }
 .stat .stat-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .stat .label { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.stat .stat-ico { font-size: 14px; opacity: 0.7; }
 .stat .value { font-family: var(--font-heading); font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
 .stat.highlight { border-color: var(--accent); background: linear-gradient(180deg, var(--accent-soft), var(--card)); }
 .stat.highlight .value { color: var(--accent-text); }
@@ -428,6 +479,14 @@ tbody tr:hover { background: var(--card-hover); }
   --muted: #a3adbd;
   font-size: 16px;
 }
+
+.practice-badge, .success-badge {
+  width: 52px; height: 52px; border-radius: 50%; margin-bottom: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading); font-weight: 800; font-size: 20px; color: white;
+}
+.practice-badge { background: linear-gradient(135deg, var(--accent), var(--cyan)); }
+.success-badge { background: linear-gradient(135deg, var(--accent-2), var(--cyan)); margin-left: auto; margin-right: auto; font-size: 24px; }
 
 .patient-page .lede { font-size: 16px; }
 .patient-page label { font-size: 15px; color: var(--text-dim); }

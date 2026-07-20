@@ -17,7 +17,10 @@
     </div>
   </nav>
 
-  <div class="container">
+  <div class="container" style="position: relative;">
+    <div class="hero-mesh"></div>
+    <div class="hero-grid"></div>
+
     <div class="eyebrow">Pricing</div>
     <h1>Never miss another <span class="gradient-text">customer call.</span></h1>
     <p class="lede">
@@ -25,9 +28,16 @@
       Automated reminders cut no-shows. See exactly how much revenue you're recovering.
     </p>
 
+    <div class="trust-strip">
+      <div class="trust-item"><span class="ico">✓</span>No setup fees</div>
+      <div class="trust-item"><span class="ico">✓</span>Cancel anytime</div>
+      <div class="trust-item"><span class="ico">✓</span>Live in an afternoon</div>
+    </div>
+
     <div class="plans">
       <% Object.entries(plans).forEach(([key, plan], i) => { %>
         <div class="plan-card <%= i === 1 ? 'featured' : '' %>">
+          <div class="plan-icon"><%= i === 1 ? '⚡' : '📞' %></div>
           <h3><%= plan.name %></h3>
           <div class="plan-price">$<%= plan.price %><span>/month</span></div>
           <ul>
@@ -42,6 +52,39 @@
         </div>
       <% }) %>
     </div>
+
+    <div class="section-block">
+      <div class="section-block-head">
+        <div class="eyebrow" style="background: rgba(6,182,212,0.12); border-color: rgba(6,182,212,0.25); color: var(--cyan);">Questions</div>
+        <h2>Before you sign up</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Do I need a new phone number?</h3>
+          <p>No - you keep your existing number. Calls forward to your phone first; the AI only steps in if you don't pick up.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What if I want to cancel?</h3>
+          <p>Cancel anytime from your dashboard, no contracts and no cancellation fee.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do I need to install anything?</h3>
+          <p>No hardware, no app to install. It's a website dashboard plus your phone forwarding to it.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I switch plans later?</h3>
+          <p>Yes - upgrade or downgrade anytime, the change applies to your next billing cycle.</p>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <footer class="site-footer">
+    <div class="brand">
+      <div class="mark">AI</div>
+      <div class="name">Receptionist</div>
+    </div>
+    <p class="copyright">Built for local businesses.</p>
+  </footer>
 </body>
 </html>
