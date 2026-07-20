@@ -16,23 +16,28 @@
       </div>
 
       <div class="content">
-        <div class="panel">
-          <table>
-            <thead><tr><th>When</th><th>Direction</th><th>Phone</th><th>Type</th><th>Message</th></tr></thead>
-            <tbody>
-              <% messages.forEach((m) => { %>
-                <tr>
-                  <td><%= m.display_time %></td>
-                  <td><%= m.direction %></td>
-                  <td><%= m.phone_number %></td>
-                  <td><%= m.type %></td>
-                  <td><%= m.body %></td>
-                </tr>
+        <% if (!conversations.length) { %>
+          <div class="panel"><table><tbody><tr class="empty-row"><td>No messages yet.</td></tr></tbody></table></div>
+        <% } %>
+
+        <% conversations.forEach((conv) => { %>
+          <div class="thread">
+            <div class="thread-head">
+              <span class="thread-phone"><%= conv.phone_number %></span>
+              <span class="thread-count"><%= conv.messages.length %> message<%= conv.messages.length === 1 ? '' : 's' %></span>
+            </div>
+            <div class="thread-body">
+              <% conv.messages.forEach((m) => { %>
+                <div class="msg-row <%= m.direction %>">
+                  <div class="msg-bubble <%= m.direction %>">
+                    <%= m.body %>
+                    <div class="msg-meta"><%= m.display_time %><% if (m.type && m.type !== 'other') { %> · <%= m.type.replace('_', ' ') %><% } %></div>
+                  </div>
+                </div>
               <% }) %>
-              <% if (!messages.length) { %><tr class="empty-row"><td colspan="5">No messages yet.</td></tr><% } %>
-            </tbody>
-          </table>
-        </div>
+            </div>
+          </div>
+        <% }) %>
       </div>
     </div>
   </div>

@@ -68,10 +68,29 @@ router.get('/dashboard/appointments', async (req, res) => {
   });
 });
 
+// Message.listByBusiness() returns newest-first across every patient - fine for the
+// Overview widget's quick glance, but unreadable as a conversation. Group by phone
+// number, flip each group to oldest-first, and order threads by most recently active.
+function groupMessagesIntoConversations(messages) {
+  const byPhone = new Map();
+  for (const m of messages) {
+    if (!byPhone.has(m.phone_number)) byPhone.set(m.phone_number, []);
+    byPhone.get(m.phone_number).push(m);
+  }
+  return Array.from(byPhone.entries())
+    .map(([phone_number, msgs]) => ({
+      phone_number,
+      lastMessageAt: msgs[0].created_at,
+      messages: msgs.slice().reverse(),
+    }))
+    .sort((a, b) => new Date(b.lastMessageAt) - new Date(a.lastMessageAt));
+}
+
 router.get('/dashboard/messages', async (req, res) => {
   const business = req.business;
   const messages = await Message.listByBusiness(business.id);
-  res.render('dashboard-messages', { business, messages: withDisplayTime(messages, business.timezone, 'created_at') });
+  const conversations = groupMessagesIntoConversations(withDisplayTime(messages, business.timezone, 'created_at'));
+  res.render('dashboard-messages', { business, conversations });
 });
 
 router.get('/dashboard/settings', (req, res) => {
