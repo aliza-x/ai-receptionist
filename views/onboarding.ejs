@@ -7,8 +7,16 @@
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <div class="container" style="max-width: 560px;">
-    <h1>You're subscribed! Let's set up your receptionist.</h1>
+  <nav class="site-nav">
+    <div class="brand">
+      <div class="mark">AI</div>
+      <div class="name">Receptionist</div>
+    </div>
+  </nav>
+
+  <div class="container" style="max-width: 560px; padding-top: 24px;">
+    <div class="eyebrow">You're subscribed</div>
+    <h1>Let's set up your receptionist.</h1>
     <div class="card">
       <% if (typeof error !== 'undefined' && error) { %>
         <div class="callout warn"><p><%= error %></p></div>
@@ -64,7 +72,7 @@
         <label for="faq">Quick FAQ / notes for the AI (hours, pricing, address, policies)</label>
         <textarea id="faq" name="faq" rows="4"><%= business.faq || '' %></textarea>
 
-        <button type="submit">Save and go to dashboard</button>
+        <button type="submit" class="gradient">Save and go to dashboard</button>
       </form>
     </div>
     <p style="color: var(--muted); font-size: 13px;">

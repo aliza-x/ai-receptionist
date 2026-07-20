@@ -40,7 +40,7 @@
       <input id="customerPhone" name="customerPhone" required placeholder="(555) 123-4567" inputmode="tel" autocomplete="tel" />
       <p style="margin-top: -10px; color: var(--muted); font-size: 13.5px;">We'll text this number to confirm your visit.</p>
 
-      <button type="submit" <%= !slots.length ? 'disabled' : '' %>>Confirm my visit</button>
+      <button type="submit" class="gradient" <%= !slots.length ? 'disabled' : '' %>>Confirm my visit</button>
     </form>
   </div>
 </body>

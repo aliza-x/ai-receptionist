@@ -3,16 +3,160 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI Receptionist</title>
+  <title>AI Receptionist - your front desk, always on</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <div class="container">
-    <div class="eyebrow">For local businesses</div>
-    <h1>Your business, answered — 24/7.</h1>
-    <p class="lede">Missed-call text-back, calendar booking, no-show reminders, and an ROI dashboard. Set up in an afternoon, pays for itself with the first recovered booking.</p>
-    <a class="btn" href="/pricing">See pricing &amp; sign up</a>
-    <a class="btn secondary small" href="/login">Log in</a>
+  <nav class="site-nav">
+    <div class="brand">
+      <div class="mark">AI</div>
+      <div class="name">Receptionist</div>
+    </div>
+    <div class="nav-actions">
+      <a class="plain" href="/login">Log in</a>
+      <a class="btn gradient small" href="/pricing">Get started</a>
+    </div>
+  </nav>
+
+  <div class="container" style="position: relative; padding-top: 32px;">
+    <div class="hero-mesh"></div>
+    <div class="hero-grid"></div>
+
+    <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;" class="hero-cols">
+      <div>
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px;">
+          <span class="live-badge"><span class="dot"></span>LIVE</span>
+          <span style="font-size: 12px; color: var(--muted);">Answering calls right now</span>
+        </div>
+
+        <h1>Your front desk,<br /><span class="gradient-text">always on.</span></h1>
+        <p class="lede">Missed-call text-back, AI-answered SMS, real calendar booking, and automatic no-show reminders - so a busy phone line never costs you a customer again.</p>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a class="btn gradient" href="/pricing">See pricing &amp; sign up</a>
+          <a class="btn secondary" href="/login">Log in</a>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: center;">
+        <div class="call-demo">
+          <div class="call-demo-head">
+            <div class="who">
+              <div class="avatar">AI</div>
+              <div>
+                <div class="name">Front Desk AI</div>
+                <div class="status">● Texting a customer back</div>
+              </div>
+            </div>
+          </div>
+          <div class="call-demo-body">
+            <div class="bubble caller" style="animation-delay: 0.1s;">Hi, do you have anything open Tuesday afternoon?</div>
+            <div class="bubble ai" style="animation-delay: 0.9s;">Yes! Dr. Martinez has 2:30 PM or 4:00 PM open next Tuesday. Want me to book one?</div>
+            <div class="bubble caller" style="animation-delay: 1.7s;">2:30 works great</div>
+            <div class="bubble ai" style="animation-delay: 2.5s;">You're booked for Tuesday at 2:30 PM - confirmation text sent. See you then!</div>
+          </div>
+          <div class="call-demo-foot">
+            <div class="waveform">
+              <span style="height:6px;animation-delay:0s"></span><span style="height:14px;animation-delay:.1s"></span><span style="height:9px;animation-delay:.2s"></span><span style="height:16px;animation-delay:.3s"></span><span style="height:7px;animation-delay:.4s"></span><span style="height:12px;animation-delay:.5s"></span>
+            </div>
+            <span class="tag">Example conversation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics-strip">
+      <div class="metric-pill"><div class="value">24/7</div><div class="label">Always answering</div></div>
+      <div class="metric-pill"><div class="value">20 sec</div><div class="label">Before we text back a missed call</div></div>
+      <div class="metric-pill"><div class="value">Real-time</div><div class="label">Google Calendar sync</div></div>
+      <div class="metric-pill"><div class="value">$199/mo</div><div class="label">To get started</div></div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-block-head">
+        <div class="eyebrow">What it does</div>
+        <h2>Everything your front desk needs, nothing it doesn't</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="icon">📞</div>
+          <h3>Never miss a call</h3>
+          <p>Calls forward to your phone first. If nobody picks up, the caller instantly gets a text with a link to book.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">💬</div>
+          <h3>AI answers texts</h3>
+          <p>Questions about hours, pricing, or policies get answered automatically, using the FAQ you set up.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📅</div>
+          <h3>Real calendar sync</h3>
+          <p>Bookings go straight into your Google Calendar with live availability - no double-bookings.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">⏰</div>
+          <h3>No-show reminders</h3>
+          <p>Automatic text reminders go out the day before every appointment, with an easy reschedule link.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📊</div>
+          <h3>See your ROI</h3>
+          <p>Your dashboard shows exactly how many missed calls turned into real, booked visits.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🔒</div>
+          <h3>Secure by design</h3>
+          <p>Every call and text webhook is cryptographically verified - nobody can fake a booking or a call.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" style="margin-bottom: 32px;">
+      <div class="section-block-head">
+        <div class="eyebrow" style="background: rgba(6,182,212,0.12); border-color: rgba(6,182,212,0.25); color: var(--cyan);">Getting started</div>
+        <h2>Three steps to set up</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="n">01</div>
+          <h3>Subscribe &amp; set up</h3>
+          <p>Pick a plan, then tell us your hours, days open, and a quick FAQ for the AI to use.</p>
+        </div>
+        <div class="step-card">
+          <div class="n">02</div>
+          <h3>Point your number at us</h3>
+          <p>Forward your business phone number's voice and SMS webhooks to your new dashboard.</p>
+        </div>
+        <div class="step-card">
+          <div class="n">03</div>
+          <h3>Connect your calendar</h3>
+          <p>Link Google Calendar from your dashboard and you're live - no hardware, no installs.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <h2>Never miss another call</h2>
+      <p>Set up in an afternoon. Pays for itself with the first recovered booking.</p>
+      <div class="actions">
+        <a class="btn gradient" href="/pricing">See pricing &amp; sign up</a>
+        <a class="btn secondary" href="/login">Log in</a>
+      </div>
+    </div>
   </div>
+
+  <footer class="site-footer">
+    <div class="brand">
+      <div class="mark">AI</div>
+      <div class="name">Receptionist</div>
+    </div>
+    <p class="copyright">Built for local businesses.</p>
+  </footer>
+
+  <style>
+    @media (max-width: 860px) {
+      .hero-cols { grid-template-columns: 1fr !important; }
+    }
+  </style>
 </body>
 </html>
