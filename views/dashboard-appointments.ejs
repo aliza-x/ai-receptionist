@@ -13,6 +13,7 @@
     <div class="main">
       <div class="topbar">
         <h1>Appointments</h1>
+        <button type="button" class="gradient small" id="newApptBtn">+ New appointment</button>
       </div>
 
       <div class="content">
@@ -76,7 +77,9 @@
                     <td><%= a.customer_name %></td>
                     <td><%= a.customer_phone %></td>
                     <td><%= a.reason || '—' %></td>
-                    <td><span class="badge <%= a.source === 'missed_call_recovery' ? 'active' : 'inactive' %>"><%= a.source === 'missed_call_recovery' ? 'Missed-call text' : 'Web' %></span></td>
+                    <% const sourceLabels = { missed_call_recovery: ['active', 'Missed-call text'], web: ['inactive', 'Web'], manual: ['scheduled', 'Manual'] } %>
+                    <% const [sourceClass, sourceLabel] = sourceLabels[a.source] || ['inactive', a.source] %>
+                    <td><span class="badge <%= sourceClass %>"><%= sourceLabel %></span></td>
                     <td><span class="badge <%= a.status %>"><%= a.status.replace('_', '-') %></span></td>
                   </tr>
                 <% }) %>
@@ -89,7 +92,42 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="newApptModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>New appointment</h3>
+        <button type="button" class="secondary small" id="closeApptModal">Close</button>
+      </div>
+      <form method="POST" action="/dashboard/appointments">
+        <label for="customerName">Patient name</label>
+        <input id="customerName" name="customerName" required />
+
+        <label for="customerPhone">Phone number</label>
+        <input id="customerPhone" name="customerPhone" required placeholder="(555) 123-4567" />
+
+        <label for="appointmentTime">Date &amp; time</label>
+        <input id="appointmentTime" name="appointmentTime" type="datetime-local" required />
+
+        <label for="reason">Reason (optional)</label>
+        <select id="reason" name="reason" style="margin-bottom: 0;">
+          <option value="">Not specified</option>
+          <option value="Checkup or cleaning">Checkup or cleaning</option>
+          <option value="Toothache or pain">Toothache or pain</option>
+          <option value="New patient">New patient</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <button type="submit" class="gradient" style="width: 100%; margin-top: 16px;">Create appointment</button>
+      </form>
+    </div>
+  </div>
+
   <script>
+    const modal = document.getElementById('newApptModal');
+    document.getElementById('newApptBtn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closeApptModal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
     document.querySelectorAll('.filter-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active'));

@@ -26,7 +26,27 @@
               </div>
             </div>
             <label for="forward_to_number">Forward calls to</label>
-            <input id="forward_to_number" name="forward_to_number" value="<%= business.forward_to_number || '' %>" />
+            <input id="forward_to_number" name="forward_to_number" value="<%= business.forward_to_number || '' %>" style="margin-bottom: 0;" />
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-head">
+              <div class="form-section-icon">⚡</div>
+              <div>
+                <h3>Automations</h3>
+                <p>Turn automated behaviors on or off without pausing everything.</p>
+              </div>
+            </div>
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-row-title">SMS text-back</div>
+                <div class="toggle-row-sub">Automatically text missed callers a booking link.</div>
+              </div>
+              <span class="toggle-switch">
+                <input type="checkbox" name="sms_text_back_enabled" <%= business.sms_text_back_enabled !== false ? 'checked' : '' %> />
+                <span class="toggle-slider"></span>
+              </span>
+            </label>
           </div>
 
           <div class="form-section">
@@ -82,6 +102,18 @@
             <textarea id="faq" name="faq" rows="4" style="margin-bottom: 0;"><%= business.faq || '' %></textarea>
           </div>
 
+          <div class="form-section">
+            <div class="form-section-head">
+              <div class="form-section-icon">📧</div>
+              <div>
+                <h3>Notifications</h3>
+                <p>Get an email the moment a new appointment is booked.</p>
+              </div>
+            </div>
+            <label for="notification_email">Notification email</label>
+            <input id="notification_email" name="notification_email" type="email" placeholder="you@business.com" value="<%= business.notification_email || '' %>" style="margin-bottom: 0;" />
+          </div>
+
           <button type="submit" class="gradient" style="width: 100%;">Save settings</button>
         </form>
 
@@ -114,6 +146,26 @@
             </div>
             <button type="button" class="secondary small copy-btn" data-copy="<%= process.env.BASE_URL %>/webhooks/sms/<%= business.id %>">Copy</button>
           </div>
+        </div>
+
+        <div class="form-section danger-zone">
+          <div class="form-section-head">
+            <div class="form-section-icon" style="background: var(--danger-soft);">⏸</div>
+            <div>
+              <h3>Danger zone</h3>
+              <p>Pausing stops the AI text-back and SMS replies. Calls still forward to you normally.</p>
+            </div>
+          </div>
+          <% if (business.paused) { %>
+            <div class="callout warn" style="margin-bottom: 16px;"><p>AI receptionist is currently paused.</p></div>
+            <form method="POST" action="/dashboard/settings/resume">
+              <button type="submit" class="gradient">Resume AI receptionist</button>
+            </form>
+          <% } else { %>
+            <form method="POST" action="/dashboard/settings/pause">
+              <button type="submit" class="danger">Pause AI receptionist</button>
+            </form>
+          <% } %>
         </div>
       </div>
     </div>

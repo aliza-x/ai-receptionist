@@ -1,11 +1,13 @@
 const express = require('express');
 const { DateTime } = require('luxon');
+const { v4: uuid } = require('uuid');
 const requireAuth = require('../middleware/requireAuth');
 const Business = require('../models/business');
 const Call = require('../models/call');
 const Appointment = require('../models/appointment');
 const Message = require('../models/message');
 const { normalizePhone } = require('../services/phoneService');
+const { createEvent } = require('../services/googleCalendarService');
 
 const router = express.Router();
 router.use('/dashboard', requireAuth);
@@ -122,6 +124,48 @@ router.get('/dashboard/settings', (req, res) => {
   res.render('dashboard-settings', { business: req.business });
 });
 
+router.post('/dashboard/appointments', async (req, res) => {
+  const business = req.business;
+  const { customerName, customerPhone, appointmentTime, reason } = req.body;
+  if (!customerName || !customerPhone || !appointmentTime) {
+    return res.status(400).send('Missing required fields');
+  }
+
+  // datetime-local inputs have no timezone info - interpret the typed value as
+  // being in the business's own timezone, not the server's.
+  const start = DateTime.fromISO(appointmentTime, { zone: business.timezone });
+  const phone = normalizePhone(customerPhone);
+  let calendarEventId = null;
+
+  if (business.google_refresh_token) {
+    try {
+      const end = start.plus({ minutes: business.slot_minutes });
+      const event = await createEvent(business.google_refresh_token, business.google_calendar_id, {
+        summary: `${customerName} - ${business.name}`,
+        description: `Booked manually from dashboard. Phone: ${phone}${reason ? `. Reason: ${reason}` : ''}`,
+        startTime: start.toISO(),
+        endTime: end.toISO(),
+      });
+      calendarEventId = event.id;
+    } catch (err) {
+      console.error('[dashboard] failed to create calendar event for manual booking:', err.message);
+    }
+  }
+
+  await Appointment.insert({
+    id: uuid(),
+    business_id: business.id,
+    customer_name: customerName,
+    customer_phone: phone,
+    appointment_time: start.toISO(),
+    calendar_event_id: calendarEventId,
+    source: 'manual',
+    reason: reason || null,
+  });
+
+  res.redirect('/dashboard/appointments');
+});
+
 router.post('/dashboard/appointments/:appointmentId/status', async (req, res) => {
   const { status } = req.body; // 'completed' | 'no_show' | 'cancelled'
   if (!['completed', 'no_show', 'cancelled'].includes(status)) {
@@ -132,7 +176,7 @@ router.post('/dashboard/appointments/:appointmentId/status', async (req, res) =>
 });
 
 router.post('/dashboard/settings', async (req, res) => {
-  const { forward_to_number, avg_ticket_value, open_hour, close_hour, open_days, slot_minutes, faq } = req.body;
+  const { forward_to_number, avg_ticket_value, open_hour, close_hour, open_days, slot_minutes, faq, notification_email, sms_text_back_enabled } = req.body;
   const openDaysList = Array.isArray(open_days) ? open_days : (open_days ? [open_days] : []);
   await Business.update(req.business.id, {
     forward_to_number: normalizePhone(forward_to_number),
@@ -142,7 +186,19 @@ router.post('/dashboard/settings', async (req, res) => {
     open_days: openDaysList.join(','),
     slot_minutes: Number(slot_minutes),
     faq,
+    notification_email: notification_email || null,
+    sms_text_back_enabled: sms_text_back_enabled === 'on',
   });
+  res.redirect('/dashboard/settings');
+});
+
+router.post('/dashboard/settings/pause', async (req, res) => {
+  await Business.update(req.business.id, { paused: true });
+  res.redirect('/dashboard/settings');
+});
+
+router.post('/dashboard/settings/resume', async (req, res) => {
+  await Business.update(req.business.id, { paused: false });
   res.redirect('/dashboard/settings');
 });
 

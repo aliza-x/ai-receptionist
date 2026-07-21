@@ -56,7 +56,10 @@ router.post('/voice/:businessId/dial-status', validateTwilioRequest, async (req,
     status: answered ? 'answered' : 'missed',
   });
 
-  if (!answered) {
+  // Pausing the AI receptionist or turning off the text-back automation still
+  // lets the call ring through to forward_to_number above - only this automated
+  // follow-up is skipped.
+  if (!answered && !business.paused && business.sms_text_back_enabled !== false) {
     const bookingUrl = `${process.env.BASE_URL}/book/${business.id}`;
     const body = `Hi! Sorry we missed your call at ${business.name}. We'd love to see you - pick a time that works for you here: ${bookingUrl}`;
 

@@ -2,6 +2,7 @@ const db = require('../db');
 
 const COLUMNS = [
   'name', 'owner_email', 'password_hash', 'forward_to_number', 'twilio_number', 'address',
+  'notification_email', 'sms_text_back_enabled', 'paused',
   'avg_ticket_value', 'business_hours', 'open_days', 'open_hour', 'close_hour',
   'slot_minutes', 'timezone', 'faq', 'google_refresh_token', 'google_calendar_id',
   'paddle_customer_id', 'paddle_subscription_id', 'subscription_status', 'plan',
@@ -17,6 +18,8 @@ const INSERT_DEFAULTS = {
   timezone: 'America/New_York',
   faq: '',
   subscription_status: 'inactive',
+  sms_text_back_enabled: true,
+  paused: false,
 };
 
 async function findById(id) {

@@ -7,6 +7,7 @@ const Appointment = require('../models/appointment');
 const { getBusySlots, createEvent } = require('../services/googleCalendarService');
 const { sendSms } = require('../services/twilioService');
 const { normalizePhone } = require('../services/phoneService');
+const { sendAppointmentAlert } = require('../services/emailService');
 
 const router = express.Router();
 const DAY_LOOKAHEAD = 7;
@@ -92,7 +93,7 @@ router.post('/book/:businessId', async (req, res) => {
     }
   }
 
-  await Appointment.insert({
+  const appointment = await Appointment.insert({
     id: uuid(),
     business_id: business.id,
     customer_name: customerName,
@@ -102,6 +103,8 @@ router.post('/book/:businessId', async (req, res) => {
     source: 'web',
     reason: reason || null,
   });
+
+  sendAppointmentAlert(business, appointment).catch((err) => console.error('[booking] failed to send notification email:', err.message));
 
   // If this phone number had a recent missed call, mark it recovered for ROI tracking.
   const recentMissedCall = await Call.findRecentMissedUnrecovered(business.id, customerPhone);

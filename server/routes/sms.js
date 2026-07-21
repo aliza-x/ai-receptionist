@@ -31,6 +31,12 @@ router.post('/sms/:businessId', validateTwilioRequest, async (req, res) => {
     type: 'other',
   });
 
+  // Paused businesses still receive and log texts (an owner may want the history),
+  // they just don't get an automated AI reply while paused.
+  if (business.paused) {
+    return res.type('text/xml').send(twiml.toString());
+  }
+
   const bookingUrl = `${process.env.BASE_URL}/book/${business.id}`;
   const replyText = await generateReceptionistReply({ business, incomingMessage: incomingBody, bookingUrl });
 
