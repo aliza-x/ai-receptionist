@@ -13,12 +13,10 @@
     <div class="main">
       <div class="topbar">
         <h1>Appointments</h1>
-        <div class="topbar-actions">
-          <a class="btn secondary small" href="/book/<%= business.id %>" target="_blank" rel="noopener">View booking page</a>
-        </div>
       </div>
 
       <div class="content">
+        <% if (pastNeedingConfirmation.length) { %>
         <div class="section" style="margin-top: 0;">
           <div class="section-head">
             <h2>Needs confirmation</h2>
@@ -47,30 +45,42 @@
                     </td>
                   </tr>
                 <% }) %>
-                <% if (!pastNeedingConfirmation.length) { %><tr class="empty-row"><td colspan="4">Nothing to confirm.</td></tr><% } %>
               </tbody>
             </table>
           </div>
         </div>
+        <% } %>
 
-        <div class="section">
+        <div class="section" style="margin-top: <%= pastNeedingConfirmation.length ? '28px' : '0' %>;">
           <div class="section-head">
-            <h2>Upcoming</h2>
+            <div>
+              <h2 style="margin-bottom: 2px;">All appointments</h2>
+              <span class="hint"><%= allAppointments.length %> total · <%= upcomingCount %> upcoming</span>
+            </div>
           </div>
+
+          <div class="filter-tabs">
+            <button type="button" class="filter-tab active" data-filter="all">All</button>
+            <button type="button" class="filter-tab" data-filter="scheduled">Upcoming</button>
+            <button type="button" class="filter-tab" data-filter="completed">Completed</button>
+            <button type="button" class="filter-tab" data-filter="no_show">No-show</button>
+          </div>
+
           <div class="panel">
             <table>
-              <thead><tr><th>When</th><th>Customer</th><th>Phone</th><th>Status</th><th>Source</th></tr></thead>
-              <tbody>
-                <% upcomingAppointments.forEach((a) => { %>
-                  <tr>
+              <thead><tr><th>When</th><th>Customer</th><th>Phone</th><th>Reason</th><th>Source</th><th>Status</th></tr></thead>
+              <tbody id="apptTableBody">
+                <% allAppointments.forEach((a) => { %>
+                  <tr data-status="<%= (a.status === 'reminded') ? 'scheduled' : a.status %>">
                     <td><%= a.display_time %></td>
                     <td><%= a.customer_name %></td>
                     <td><%= a.customer_phone %></td>
-                    <td><span class="badge <%= a.status %>"><%= a.status %></span></td>
-                    <td><%= a.source %></td>
+                    <td><%= a.reason || '—' %></td>
+                    <td><span class="badge <%= a.source === 'missed_call_recovery' ? 'active' : 'inactive' %>"><%= a.source === 'missed_call_recovery' ? 'Missed-call text' : 'Web' %></span></td>
+                    <td><span class="badge <%= a.status %>"><%= a.status.replace('_', '-') %></span></td>
                   </tr>
                 <% }) %>
-                <% if (!upcomingAppointments.length) { %><tr class="empty-row"><td colspan="5">No upcoming appointments yet.</td></tr><% } %>
+                <% if (!allAppointments.length) { %><tr class="empty-row"><td colspan="6">No appointments yet.</td></tr><% } %>
               </tbody>
             </table>
           </div>
@@ -78,5 +88,18 @@
       </div>
     </div>
   </div>
+
+  <script>
+    document.querySelectorAll('.filter-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        document.querySelectorAll('#apptTableBody tr[data-status]').forEach((row) => {
+          row.style.display = (filter === 'all' || row.dataset.status === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
 </body>
 </html>

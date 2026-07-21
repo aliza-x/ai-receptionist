@@ -16,64 +16,118 @@
       </div>
 
       <div class="content" style="max-width: 640px;">
-        <div class="panel panel-pad">
-          <form method="POST" action="/dashboard/settings">
+        <form method="POST" action="/dashboard/settings">
+          <div class="form-section">
+            <div class="form-section-head">
+              <div class="form-section-icon">📞</div>
+              <div>
+                <h3>Call forwarding</h3>
+                <p>Where calls ring first, before the AI ever steps in.</p>
+              </div>
+            </div>
             <label for="forward_to_number">Forward calls to</label>
             <input id="forward_to_number" name="forward_to_number" value="<%= business.forward_to_number || '' %>" />
+          </div>
 
-            <label for="avg_ticket_value">Average ticket value ($)</label>
-            <input id="avg_ticket_value" name="avg_ticket_value" type="number" value="<%= business.avg_ticket_value %>" />
-
-            <label for="open_hour">Open hour (24h)</label>
-            <input id="open_hour" name="open_hour" type="number" min="0" max="23" value="<%= business.open_hour %>" />
-
-            <label for="close_hour">Close hour (24h)</label>
-            <input id="close_hour" name="close_hour" type="number" min="0" max="23" value="<%= business.close_hour %>" />
+          <div class="form-section">
+            <div class="form-section-head">
+              <div class="form-section-icon">📅</div>
+              <div>
+                <h3>Hours &amp; booking</h3>
+                <p>Controls what shows up on your public booking page.</p>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div>
+                <label for="open_hour">Open hour (24h)</label>
+                <input id="open_hour" name="open_hour" type="number" min="0" max="23" value="<%= business.open_hour %>" />
+              </div>
+              <div>
+                <label for="close_hour">Close hour (24h)</label>
+                <input id="close_hour" name="close_hour" type="number" min="0" max="23" value="<%= business.close_hour %>" />
+              </div>
+            </div>
 
             <label>Open days</label>
             <% const selectedDays = (business.open_days || 'Mon,Tue,Wed,Thu,Fri').split(',') %>
-            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+            <div class="day-picker">
               <% ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach((day) => { %>
-                <label style="display: flex; align-items: center; gap: 5px; margin-bottom: 0; font-size: 14px; color: var(--text);">
-                  <input type="checkbox" name="open_days" value="<%= day %>" style="width: auto; margin-bottom: 0;" <%= selectedDays.includes(day) ? 'checked' : '' %> />
+                <label class="day-chip">
+                  <input type="checkbox" name="open_days" value="<%= day %>" <%= selectedDays.includes(day) ? 'checked' : '' %> />
                   <%= day %>
                 </label>
               <% }) %>
             </div>
 
             <label for="slot_minutes">Appointment length (minutes)</label>
-            <select id="slot_minutes" name="slot_minutes">
+            <select id="slot_minutes" name="slot_minutes" style="margin-bottom: 0;">
               <% [15, 30, 45, 60, 90].forEach((mins) => { %>
                 <option value="<%= mins %>" <%= Number(business.slot_minutes) === mins ? 'selected' : '' %>><%= mins %> minutes</option>
               <% }) %>
             </select>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-head">
+              <div class="form-section-icon">💬</div>
+              <div>
+                <h3>AI &amp; ROI tracking</h3>
+                <p>What your AI receptionist knows, and how revenue is estimated.</p>
+              </div>
+            </div>
+            <label for="avg_ticket_value">Average ticket value ($)</label>
+            <input id="avg_ticket_value" name="avg_ticket_value" type="number" value="<%= business.avg_ticket_value %>" />
 
             <label for="faq">FAQ / notes for the AI</label>
-            <textarea id="faq" name="faq" rows="4"><%= business.faq || '' %></textarea>
+            <textarea id="faq" name="faq" rows="4" style="margin-bottom: 0;"><%= business.faq || '' %></textarea>
+          </div>
 
-            <button type="submit">Save settings</button>
-          </form>
-        </div>
+          <button type="submit" class="gradient" style="width: 100%;">Save settings</button>
+        </form>
 
-        <div class="section">
-          <div class="section-head"><h2>Webhook URLs</h2></div>
-          <div class="panel panel-pad" style="display: flex; flex-direction: column; gap: 10px;">
+        <div class="form-section" style="margin-top: 28px;">
+          <div class="form-section-head">
+            <div class="form-section-icon">🔗</div>
             <div>
-              <label style="margin-bottom: 3px;">Twilio Voice webhook</label>
-              <code><%= process.env.BASE_URL %>/webhooks/voice/<%= business.id %></code>
+              <h3>Integration URLs</h3>
+              <p>Reference only - set these up once with Twilio, then forget about them.</p>
             </div>
-            <div>
-              <label style="margin-bottom: 3px;">Twilio SMS webhook</label>
-              <code><%= process.env.BASE_URL %>/webhooks/sms/<%= business.id %></code>
-            </div>
+          </div>
+          <div class="url-row">
             <div>
               <label style="margin-bottom: 3px;">Public booking page</label>
               <code><%= process.env.BASE_URL %>/book/<%= business.id %></code>
             </div>
+            <button type="button" class="secondary small copy-btn" data-copy="<%= process.env.BASE_URL %>/book/<%= business.id %>">Copy</button>
+          </div>
+          <div class="url-row">
+            <div>
+              <label style="margin-bottom: 3px;">Twilio Voice webhook</label>
+              <code><%= process.env.BASE_URL %>/webhooks/voice/<%= business.id %></code>
+            </div>
+            <button type="button" class="secondary small copy-btn" data-copy="<%= process.env.BASE_URL %>/webhooks/voice/<%= business.id %>">Copy</button>
+          </div>
+          <div class="url-row" style="margin-bottom: 0;">
+            <div>
+              <label style="margin-bottom: 3px;">Twilio SMS webhook</label>
+              <code><%= process.env.BASE_URL %>/webhooks/sms/<%= business.id %></code>
+            </div>
+            <button type="button" class="secondary small copy-btn" data-copy="<%= process.env.BASE_URL %>/webhooks/sms/<%= business.id %>">Copy</button>
           </div>
         </div>
       </div>
     </div>
   </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = original; }, 1500);
+      });
+    });
+  </script>
 </body>
 </html>

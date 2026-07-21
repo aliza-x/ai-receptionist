@@ -15,31 +15,61 @@
         <h1>Messages</h1>
       </div>
 
-      <div class="content">
-        <% if (!conversations.length) { %>
-          <div class="panel"><table><tbody><tr class="empty-row"><td>No messages yet.</td></tr></tbody></table></div>
-        <% } %>
+      <div class="messages-shell">
+        <div class="thread-list-pane">
+          <div class="thread-list-search">
+            <input type="text" id="threadSearch" placeholder="Search..." />
+          </div>
+          <% conversations.forEach((conv) => { %>
+            <a class="thread-item <%= activeConversation && activeConversation.phone_number === conv.phone_number ? 'active' : '' %>"
+               href="/dashboard/messages?phone=<%= encodeURIComponent(conv.phone_number) %>"
+               data-search="<%= (conv.customer_name || '').toLowerCase() %> <%= conv.phone_number %>">
+              <div class="thread-item-top">
+                <span class="thread-item-name"><%= conv.customer_name || conv.phone_number %></span>
+                <span class="thread-item-date"><%= conv.messages[conv.messages.length - 1].display_time.split(',')[0] %></span>
+              </div>
+              <div class="thread-item-preview"><%= conv.preview %></div>
+              <div class="thread-item-phone"><%= conv.phone_number %></div>
+            </a>
+          <% }) %>
+          <% if (!conversations.length) { %><p style="padding: 20px; color: var(--muted); font-size: 13px;">No messages yet.</p><% } %>
+        </div>
 
-        <% conversations.forEach((conv) => { %>
-          <div class="thread">
-            <div class="thread-head">
-              <span class="thread-phone"><%= conv.phone_number %></span>
-              <span class="thread-count"><%= conv.messages.length %> message<%= conv.messages.length === 1 ? '' : 's' %></span>
+        <div class="thread-view-pane">
+          <% if (activeConversation) { %>
+            <div class="thread-view-head">
+              <div>
+                <div class="thread-view-name"><%= activeConversation.customer_name || activeConversation.phone_number %></div>
+                <div class="thread-view-phone"><%= activeConversation.phone_number %></div>
+              </div>
+              <a class="btn secondary small" href="/dashboard/messages/<%= encodeURIComponent(activeConversation.phone_number) %>/export">Export</a>
             </div>
-            <div class="thread-body">
-              <% conv.messages.forEach((m) => { %>
+            <div class="thread-view-body">
+              <% activeConversation.messages.forEach((m) => { %>
                 <div class="msg-row <%= m.direction %>">
                   <div class="msg-bubble <%= m.direction %>">
                     <%= m.body %>
-                    <div class="msg-meta"><%= m.display_time %><% if (m.type && m.type !== 'other') { %> · <%= m.type.replace('_', ' ') %><% } %></div>
+                    <div class="msg-meta"><%= m.display_time %></div>
                   </div>
                 </div>
               <% }) %>
             </div>
-          </div>
-        <% }) %>
+            <div class="thread-view-foot">SMS conversation · AI handled · Read only</div>
+          <% } else { %>
+            <div class="thread-view-empty">Select a conversation to view it.</div>
+          <% } %>
+        </div>
       </div>
     </div>
   </div>
+
+  <script>
+    document.getElementById('threadSearch')?.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll('.thread-item').forEach((item) => {
+        item.style.display = item.dataset.search.includes(q) ? '' : 'none';
+      });
+    });
+  </script>
 </body>
 </html>

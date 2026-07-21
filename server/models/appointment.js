@@ -22,6 +22,26 @@ async function countByStatus(businessId, status) {
   return rows[0].n;
 }
 
+async function listAll(businessId) {
+  const { rows } = await db.query(
+    `SELECT * FROM appointments WHERE business_id = $1 ORDER BY appointment_time DESC`,
+    [businessId]
+  );
+  return rows;
+}
+
+// Used to show a patient's name next to their message thread - messages only
+// store phone_number, so this looks up the most recent appointment from that
+// number to borrow the name they gave when booking.
+async function findLatestByPhone(businessId, phone) {
+  const { rows } = await db.query(
+    `SELECT customer_name FROM appointments WHERE business_id = $1 AND customer_phone = $2
+     ORDER BY created_at DESC LIMIT 1`,
+    [businessId, phone]
+  );
+  return rows[0] || null;
+}
+
 async function listUpcoming(businessId, limit) {
   const query = limit
     ? `SELECT * FROM appointments WHERE business_id = $1 AND appointment_time >= now() ORDER BY appointment_time ASC LIMIT $2`
@@ -66,6 +86,6 @@ async function markReminded(id) {
 }
 
 module.exports = {
-  insert, countTotal, countByStatus, listUpcoming, listPastNeedingConfirmation,
+  insert, countTotal, countByStatus, listAll, findLatestByPhone, listUpcoming, listPastNeedingConfirmation,
   updateStatus, listDueForReminder, markReminded,
 };

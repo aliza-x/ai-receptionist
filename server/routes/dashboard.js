@@ -57,14 +57,16 @@ router.get('/dashboard', async (req, res) => {
 
 router.get('/dashboard/appointments', async (req, res) => {
   const business = req.business;
-  const [upcomingAppointments, pastNeedingConfirmation] = await Promise.all([
-    Appointment.listUpcoming(business.id),
+  const [all, pastNeedingConfirmation] = await Promise.all([
+    Appointment.listAll(business.id),
     Appointment.listPastNeedingConfirmation(business.id),
   ]);
+  const upcomingCount = all.filter((a) => new Date(a.appointment_time) >= new Date()).length;
   res.render('dashboard-appointments', {
     business,
-    upcomingAppointments: withDisplayTime(upcomingAppointments, business.timezone, 'appointment_time'),
+    allAppointments: withDisplayTime(all, business.timezone, 'appointment_time'),
     pastNeedingConfirmation: withDisplayTime(pastNeedingConfirmation, business.timezone, 'appointment_time'),
+    upcomingCount,
   });
 });
 
@@ -90,7 +92,30 @@ router.get('/dashboard/messages', async (req, res) => {
   const business = req.business;
   const messages = await Message.listByBusiness(business.id);
   const conversations = groupMessagesIntoConversations(withDisplayTime(messages, business.timezone, 'created_at'));
-  res.render('dashboard-messages', { business, conversations });
+
+  // Messages only store phone_number - borrow a name from that number's most
+  // recent booking, if any, so the thread list reads like a real inbox.
+  await Promise.all(conversations.map(async (conv) => {
+    const match = await Appointment.findLatestByPhone(business.id, conv.phone_number);
+    conv.customer_name = match?.customer_name || null;
+    conv.preview = conv.messages[conv.messages.length - 1]?.body || '';
+  }));
+
+  const activePhone = req.query.phone || conversations[0]?.phone_number || null;
+  const activeConversation = conversations.find((c) => c.phone_number === activePhone) || null;
+
+  res.render('dashboard-messages', { business, conversations, activeConversation });
+});
+
+router.get('/dashboard/messages/:phone/export', async (req, res) => {
+  const business = req.business;
+  const messages = await Message.listByBusiness(business.id);
+  const conversations = groupMessagesIntoConversations(withDisplayTime(messages, business.timezone, 'created_at'));
+  const conv = conversations.find((c) => c.phone_number === req.params.phone);
+  if (!conv) return res.status(404).send('Conversation not found');
+
+  const text = conv.messages.map((m) => `[${m.display_time}] ${m.direction === 'in' ? conv.phone_number : business.name}: ${m.body}`).join('\n');
+  res.set('Content-Type', 'text/plain').set('Content-Disposition', `attachment; filename="conversation-${conv.phone_number}.txt"`).send(text);
 });
 
 router.get('/dashboard/settings', (req, res) => {
